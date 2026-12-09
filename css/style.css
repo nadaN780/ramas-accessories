@@ -1,0 +1,709 @@
+/* ===== Rama Accessories - main stylesheet ===== */
+/* Style: "Modern Royal Elegance" - warm ivory, champagne gold and espresso */
+
+/* ----- Colors (saved as variables so they are easy to change) ----- */
+:root {
+  --ivory: #fbf7f1;
+  --beige: #f2e9dd;
+  --champagne: #c8a97e;
+  --gold: #b08d57;
+  --espresso: #3a2a20;
+  --text: #2c2018;
+  --muted: #7d6a5c;
+  --line: #e8dccb;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Manrope", Arial, sans-serif;
+  background-color: var(--ivory);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  color: var(--espresso);
+  line-height: 1.15;
+}
+
+a {
+  color: var(--gold);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ----- Header and navigation ----- */
+header {
+  background-color: rgba(251, 247, 241, 0.95);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--espresso);
+  text-decoration: none;
+  line-height: 1;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+nav a {
+  color: var(--espresso);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 30px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  background-color: var(--beige);
+}
+
+nav a.active {
+  background-color: var(--espresso);
+  color: var(--ivory);
+}
+
+/* ----- Buttons ----- */
+.btn {
+  display: inline-block;
+  background-color: var(--espresso);
+  color: var(--ivory);
+  border: 1px solid var(--espresso);
+  padding: 13px 30px;
+  border-radius: 40px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(176, 141, 87, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--espresso);
+  border-color: var(--champagne);
+}
+
+.btn-small {
+  padding: 5px 13px;
+  font-size: 14px;
+}
+
+.btn-remove {
+  background-color: transparent;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.center {
+  text-align: center;
+  margin: 35px 0 10px 0;
+}
+
+.center .btn {
+  margin: 5px;
+}
+
+/* ----- Hero (home page) ----- */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 50px;
+  padding: 60px 6% 70px 6%;
+  background: linear-gradient(135deg, var(--ivory) 40%, var(--beige) 100%);
+  overflow: hidden;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.hero-text h1 {
+  font-size: 64px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.hero-text h1 em {
+  color: var(--gold);
+}
+
+.hero-text p {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 460px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons .btn {
+  margin: 0 10px 10px 0;
+}
+
+/* Hero picture: soft glow, thin gold frame and gentle animations */
+.hero-image {
+  position: relative;
+  animation: float 7s ease-in-out infinite;
+}
+
+/* the soft golden glow behind the picture */
+.hero-image::before {
+  content: "";
+  position: absolute;
+  top: -8%;
+  left: -8%;
+  right: -8%;
+  bottom: -8%;
+  background: radial-gradient(circle, rgba(200, 169, 126, 0.35) 0%, rgba(200, 169, 126, 0) 70%);
+  z-index: -1;
+}
+
+/* the thin gold frame behind the picture */
+.hero-image::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: -18px;
+  bottom: -18px;
+  border: 1px solid var(--champagne);
+  border-radius: 24px;
+  z-index: -1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(58, 42, 32, 0.18);
+  animation: reveal 1.4s ease-out;
+  transition: transform 0.6s, box-shadow 0.6s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 30px 70px rgba(176, 141, 87, 0.35);
+}
+
+/* The picture slowly appears when the page opens */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0 round 24px);
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 24px);
+    transform: translateY(0);
+  }
+}
+
+/* The picture moves up and down very gently */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* The hero text fades in */
+.hero-text {
+  animation: fadeIn 1.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* The line of words under the hero */
+.values {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 18px 6%;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--espresso);
+}
+
+.values .dot {
+  color: var(--champagne);
+  font-size: 14px;
+  font-style: normal;
+}
+
+/* ----- Main content ----- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 6%;
+}
+
+.page-title {
+  text-align: center;
+  font-size: 46px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* small gold line under page titles */
+.page-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 1px;
+  background-color: var(--champagne);
+  margin: 14px auto 0 auto;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 60px auto;
+}
+
+.intro h2 {
+  font-size: 38px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.intro p {
+  color: var(--muted);
+}
+
+/* ----- Product grid ----- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+  margin-top: 30px;
+}
+
+.product-card {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px 12px 22px 12px;
+  text-align: center;
+  transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--champagne);
+  box-shadow: 0 18px 40px rgba(58, 42, 32, 0.1);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.product-card h3 {
+  font-size: 23px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.price {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.product-card .btn {
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+.message {
+  color: #4f7a4f;
+  text-align: center;
+  margin-top: 20px;
+  min-height: 26px;
+  font-weight: 500;
+}
+
+/* ----- Cart table ----- */
+.table-box {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+th {
+  background-color: var(--beige);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--espresso);
+}
+
+td img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+.total {
+  text-align: right;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--espresso);
+  margin: 26px 0 0 0;
+}
+
+/* ----- Forms ----- */
+.form-box {
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 36px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(58, 42, 32, 0.06);
+}
+
+.form-box label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 18px;
+  color: var(--espresso);
+}
+
+.form-box input,
+.form-box textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--ivory);
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-box input:focus,
+.form-box textarea:focus {
+  outline: none;
+  border-color: var(--champagne);
+  box-shadow: 0 0 0 3px rgba(200, 169, 126, 0.25);
+}
+
+.form-box button {
+  margin-top: 24px;
+  width: 100%;
+}
+
+.error {
+  color: #a94436;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.confirmation {
+  display: none;
+  background-color: var(--white);
+  border: 1px solid var(--champagne);
+  padding: 40px 30px;
+  border-radius: 18px;
+  max-width: 560px;
+  margin: 20px auto;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(176, 141, 87, 0.15);
+}
+
+.confirmation h2 {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+
+.confirmation p {
+  margin-bottom: 10px;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ----- Contact page ----- */
+.contact-info {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-info h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.contact-info p {
+  margin: 4px 0;
+}
+
+/* ----- Footer ----- */
+footer {
+  background-color: var(--espresso);
+  color: var(--beige);
+  text-align: center;
+  padding: 45px 20px;
+  margin-top: 20px;
+}
+
+footer a {
+  color: var(--champagne);
+}
+
+footer p {
+  margin: 4px 0;
+}
+
+.footer-logo {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 40px;
+  font-style: italic;
+  color: var(--champagne);
+}
+
+footer .small {
+  color: #b9a796;
+  margin-top: 12px;
+}
+
+/* ----- Tablets ----- */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-text h1 {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 6% 60px 6%;
+    text-align: center;
+  }
+
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ----- Phones ----- */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    padding: 12px 10px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 2px;
+  }
+
+  nav a {
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+
+  .hero-text h1 {
+    font-size: 40px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .hero-buttons .btn {
+    display: block;
+    margin: 0 0 12px 0;
+  }
+
+  .hero-image::after {
+    top: 10px;
+    left: 10px;
+    right: -10px;
+    bottom: -10px;
+  }
+
+  .values {
+    font-size: 18px;
+    gap: 6px 12px;
+  }
+
+  main {
+    padding: 40px 5%;
+  }
+
+  .page-title {
+    font-size: 36px;
+  }
+
+  .product-grid {
+    gap: 14px;
+  }
+
+  .product-card h3 {
+    font-size: 19px;
+  }
+
+  .product-card .btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  /* Cart table turns into simple cards on phones */
+  table thead {
+    display: none;
+  }
+
+  table tr {
+    display: block;
+    padding: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+    padding: 6px 0;
+  }
+
+  table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  td img {
+    margin: 0;
+  }
+
+  .btn-small {
+    padding: 8px 14px;
+  }
+
+  .total {
+    text-align: center;
+  }
+
+  .form-box {
+    padding: 24px 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-text h1 {
+    font-size: 34px;
+  }
+}
+
+/* Turn off the animations for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image,
+  .hero-image img,
+  .hero-text {
+    animation: none;
+  }
+}

@@ -1,0 +1,33 @@
+name: Download product photos
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-images.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos from Unsplash
+        run: |
+          set -e
+          mkdir -p images
+          curl -fsSL -o images/oval-necklace.jpg 'https://images.unsplash.com/photo-1783541507490-edb026e2a961?w=600&h=600&fit=crop&q=75&fm=jpg'
+          curl -fsSL -o images/mini-hoops.jpg 'https://images.unsplash.com/photo-1671644730555-916aa8d8157f?w=600&h=600&fit=crop&q=75&fm=jpg'
+          curl -fsSL -o images/beaded-bracelet.jpg 'https://images.unsplash.com/photo-1626784215013-13322cb0e471?w=600&h=600&fit=crop&q=75&fm=jpg'
+          curl -fsSL -o images/solitaire-ring.jpg 'https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?w=600&h=600&fit=crop&q=75&fm=jpg'
+          curl -fsSL -o images/bangles.jpg 'https://images.unsplash.com/photo-1611107683227-e9060eccd846?w=600&h=600&fit=crop&q=75&fm=jpg'
+          curl -fsSL -o images/red-jhumka.jpg 'https://images.unsplash.com/photo-1653227907864-560dce4c252d?w=600&h=600&fit=crop&q=75&fm=jpg'
+          curl -fsSL -o images/rings-set.jpg 'https://images.unsplash.com/photo-1631982690223-8aa4be0a2497?w=600&h=600&fit=crop&q=75&fm=jpg'
+          curl -fsSL -o images/flower-earrings.jpg 'https://images.unsplash.com/photo-1701777892740-88419a701472?w=600&h=600&fit=crop&q=75&fm=jpg'
+          ls -la images
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add images
+          git commit -m "Add product photos (from Unsplash)"
+          git push
