@@ -1,4 +1,4 @@
-# Rama Accessories – Online Jewelry Store
+# Rama's Accessories – Online Jewelry Store
 
 **Student name:** ____________________
 **Student ID:** ____________________
@@ -6,7 +6,7 @@
 **Live website:** https://ramas-accessories.vercel.app
 
 This is a front-end student project for the "Online Shopping Website" assignment.
-It is a small online store called **Rama Accessories** that sells necklaces,
+It is a small online store called **Rama's Accessories** that sells necklaces,
 earrings, bracelets and rings. Prices are in Egyptian Pounds (EGP).
 
 The website is built with **HTML, CSS and plain JavaScript only**. There is no

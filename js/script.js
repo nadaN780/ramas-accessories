@@ -1,4 +1,4 @@
-// ===== Rama Accessories - main JavaScript file =====
+// ===== Rama's Accessories - main JavaScript file =====
 
 // List of all products in the store
 // Prices are in Egyptian Pounds (EGP)
