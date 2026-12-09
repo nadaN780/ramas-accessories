@@ -544,9 +544,25 @@ footer p {
 
 .footer-logo {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 40px;
+  font-size: 36px;
   font-style: italic;
   color: var(--champagne);
+}
+
+/* Instagram button in the footer */
+.instagram-link {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 10px 24px;
+  border: 1px solid var(--champagne);
+  border-radius: 40px;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.instagram-link:hover {
+  background-color: var(--champagne);
+  color: var(--espresso);
 }
 
 footer .small {
@@ -598,6 +614,10 @@ footer .small {
   nav a {
     padding: 10px 10px;
     font-size: 13px;
+  }
+
+  .logo {
+    font-size: 30px;
   }
 
   .hero-text h1 {
